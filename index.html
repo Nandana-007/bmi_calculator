@@ -2,16 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BMI Calculator - Health App</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -19,7 +14,7 @@
       min-height: 100vh;
     }
 
-    /* Navbar Styles */
+    /* Navbar */
     .navbar {
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
@@ -37,17 +32,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 2rem;
     }
 
-    .nav-center {
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1e40af;
       display: flex;
       align-items: center;
-      gap: 2rem;
-      flex: 1;
-      justify-content: center;
+      gap: 0.5rem;
     }
-     /* Navigation Menu */
+
     .nav-menu {
       display: flex;
       align-items: center;
@@ -115,15 +110,6 @@
       color: #3b82f6;
     }
 
-    .nav-logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #1e40af;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
     .nav-user {
       display: flex;
       align-items: center;
@@ -188,14 +174,8 @@
     }
 
     @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     h2 {
@@ -264,32 +244,12 @@
       min-height: 20px;
     }
 
-    .result-normal {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: white;
-    }
+    .result-normal { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; }
+    .result-underweight { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; }
+    .result-overweight { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; }
+    .result-obese { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; }
+    .result-error { background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%); color: white; }
 
-    .result-underweight {
-      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
-      color: white;
-    }
-
-    .result-overweight {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: white;
-    }
-
-    .result-obese {
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      color: white;
-    }
-
-    .result-error {
-      background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
-      color: white;
-    }
-
-    /* User Info Card */
     .user-info-card {
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
@@ -312,73 +272,7 @@
       font-size: 0.9rem;
     }
 
-    /* Loading overlay */
-    .loading-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(59, 130, 246, 0.1);
-      backdrop-filter: blur(5px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-    }
-
-    .loading-spinner {
-      width: 50px;
-      height: 50px;
-      border: 3px solid rgba(59, 130, 246, 0.3);
-      border-top: 3px solid #3b82f6;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .nav-container {
-        padding: 0 1rem;
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-
-      .nav-center {
-        order: 3;
-        width: 100%;
-        margin-top: 1rem;
-        justify-content: flex-start;
-      }
-
-      .nav-menu {
-        gap: 0.5rem;
-      }
-
-      .dropdown-btn {
-        padding: 0.25rem 0.5rem;
-        font-size: 0.85rem;
-      }
-      
-      .welcome-text {
-        display: none;
-      }
-      
-      .main-content {
-        padding: 1rem;
-      }
-      
-      .container {
-        padding: 1.5rem;
-      }
-    }
-
-    /* Error/No access styles */
+    /* Access denied screen */
     .access-denied {
       display: flex;
       flex-direction: column;
@@ -390,22 +284,9 @@
       padding: 2rem;
     }
 
-    .access-denied i {
-      font-size: 4rem;
-      margin-bottom: 2rem;
-      opacity: 0.8;
-    }
-
-    .access-denied h1 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .access-denied p {
-      font-size: 1.1rem;
-      margin-bottom: 2rem;
-      opacity: 0.9;
-    }
+    .access-denied i { font-size: 4rem; margin-bottom: 2rem; opacity: 0.8; }
+    .access-denied h1 { font-size: 2rem; margin-bottom: 1rem; }
+    .access-denied p { font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9; }
 
     .login-redirect-btn {
       background: rgba(255, 255, 255, 0.2);
@@ -426,15 +307,20 @@
       color: white;
       transform: translateY(-2px);
     }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-container { padding: 0 1rem; flex-wrap: wrap; }
+      .nav-menu { gap: 0.5rem; }
+      .welcome-text { display: none; }
+      .dropdown-btn { padding: 0.25rem 0.5rem; font-size: 0.85rem; }
+      .main-content { padding: 1rem; }
+      .container { padding: 1.5rem; }
+    }
   </style>
 </head>
 <body>
-  <!-- Loading overlay (hidden by default) -->
-  <div id="loadingOverlay" class="loading-overlay" style="display: none;">
-    <div class="loading-spinner"></div>
-  </div>
-
-  <!-- Access denied screen (shown if not logged in) -->
+  <!-- Access denied screen -->
   <div id="accessDenied" class="access-denied" style="display: none;">
     <i class="fas fa-lock"></i>
     <h1>Access Denied</h1>
@@ -445,9 +331,9 @@
     </a>
   </div>
 
-  <!-- Main Application (shown when logged in) -->
+  <!-- Main Application -->
   <div id="mainApp" style="display: none;">
-    <!-- Navigation Bar -->
+    <!-- Navigation -->
     <nav class="navbar">
       <div class="nav-container">
         <div class="nav-logo">
@@ -455,122 +341,39 @@
           Health Calculator
         </div>
         
-        <div class="nav-center">
-          <!-- Navigation Menu -->
-          <div class="nav-menu">
-            <div class="dropdown">
-              <button class="dropdown-btn">
-                <i class="fas fa-heartbeat"></i>
-                Health Topics
-                <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="dropdown-content">
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-heart"></i>
-                  Cardiovascular Health
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-brain"></i>
-                  Mental Health
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-apple-alt"></i>
-                  Nutrition
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-dumbbell"></i>
-                  Fitness & Exercise
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-pills"></i>
-                  Medicine & Treatment
-                </a>
-              </div>
+        <div class="nav-menu">
+          <div class="dropdown">
+            <button class="dropdown-btn">
+              <i class="fas fa-heartbeat"></i>
+              Health Topics
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-content">
+              <a href="#" class="dropdown-item"><i class="fas fa-heart"></i>Cardiovascular Health</a>
+              <a href="#" class="dropdown-item"><i class="fas fa-brain"></i>Mental Health</a>
+              <a href="#" class="dropdown-item"><i class="fas fa-apple-alt"></i>Nutrition</a>
+              <a href="#" class="dropdown-item"><i class="fas fa-dumbbell"></i>Fitness & Exercise</a>
             </div>
-            
-            <div class="dropdown">
-              <button class="dropdown-btn">
-                <i class="fas fa-graduation-cap"></i>
-                Health Education
-                <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="dropdown-content">
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-book"></i>
-                  Health Guides
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-video"></i>
-                  Video Tutorials
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-podcast"></i>
-                  Health Podcasts
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-question-circle"></i>
-                  FAQs
-                </a>
-              </div>
-            </div>
-            
-            <div class="dropdown">
-              <button class="dropdown-btn">
-                <i class="fas fa-microscope"></i>
-                Research
-                <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="dropdown-content">
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-flask"></i>
-                  Clinical Studies
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-chart-line"></i>
-                  Health Statistics
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-file-alt"></i>
-                  Research Papers
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-database"></i>
-                  Health Database
-                </a>
-              </div>
-            </div>
-            
-            <div class="dropdown">
-              <button class="dropdown-btn">
-                <i class="fas fa-info-circle"></i>
-                About
-                <i class="fas fa-chevron-down"></i>
-              </button>
-              <div class="dropdown-content">
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-building"></i>
-                  Our Organization
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-users"></i>
-                  Our Team
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-bullseye"></i>
-                  Mission & Vision
-                </a>
-                <a href="#" class="dropdown-item">
-                  <i class="fas fa-envelope"></i>
-                  Contact Us
-                </a>
-              </div>
+          </div>
+          
+          <div class="dropdown">
+            <button class="dropdown-btn">
+              <i class="fas fa-graduation-cap"></i>
+              Education
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-content">
+              <a href="#" class="dropdown-item"><i class="fas fa-book"></i>Health Guides</a>
+              <a href="#" class="dropdown-item"><i class="fas fa-video"></i>Video Tutorials</a>
+              <a href="#" class="dropdown-item"><i class="fas fa-question-circle"></i>FAQs</a>
             </div>
           </div>
         </div>
         
         <div class="nav-user">
           <span class="welcome-text">Welcome, <span id="userName">User</span>!</span>
-         <button class="logout-btn" onclick="logout()">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <button class="logout-btn" onclick="logout()">
             <i class="fas fa-sign-out-alt"></i>
             Logout
           </button>
@@ -609,28 +412,30 @@
   </div>
 
   <script>
-    // Check authentication status on page load
+    // Check authentication on page load
     window.onload = function() {
-      checkAuthStatus();
-    };
-
-    function checkAuthStatus() {
-      const currentUser = localStorage.getItem('currentUser');
-      
+      const currentUser = getCurrentUser();
       if (currentUser) {
-        // User is logged in, show main app
-        const userData = JSON.parse(currentUser);
-        loadUserData(userData);
+        loadUserData(currentUser);
         showMainApp();
       } else {
-        // User is not logged in, show access denied
         showAccessDenied();
+      }
+    };
+
+    function getCurrentUser() {
+      try {
+        const userData = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        return userData;
+      } catch (e) {
+        return null;
       }
     }
 
     function showMainApp() {
       document.getElementById('accessDenied').style.display = 'none';
       document.getElementById('mainApp').style.display = 'block';
+      setTimeout(() => document.getElementById('height')?.focus(), 100);
     }
 
     function showAccessDenied() {
@@ -639,21 +444,14 @@
     }
 
     function loadUserData(userData) {
-      // Update username in navbar
-      document.getElementById('userName').textContent = userData.name;
-      document.getElementById('userNameCard').textContent = userData.name;
-      
-      // Update user avatar with initials
-      const initials = getInitials(userData.name);
-      document.getElementById('userAvatar').textContent = initials;
+      const name = userData.name || 'User';
+      document.getElementById('userName').textContent = name;
+      document.getElementById('userNameCard').textContent = name;
+      document.getElementById('userAvatar').textContent = getInitials(name);
     }
 
     function getInitials(name) {
-      return name.split(' ')
-        .map(n => n[0])
-        .join('')
-        .toUpperCase()
-        .substring(0, 2);
+      return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
     }
 
     function calculateBMI() {
@@ -661,26 +459,22 @@
       const weight = parseFloat(document.getElementById('weight').value);
       const resultDiv = document.getElementById('result');
       
-      // Clear previous results
       resultDiv.className = '';
       resultDiv.innerHTML = '';
       
       // Validation
       if (!height || !weight || height <= 0 || weight <= 0) {
-        resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please enter valid height and weight values';
-        resultDiv.className = 'result-error';
+        showResult('Please enter valid height and weight values', 'error');
         return;
       }
       
       if (height > 300 || height < 50) {
-        resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please enter a realistic height (50-300 cm)';
-        resultDiv.className = 'result-error';
+        showResult('Please enter a realistic height (50-300 cm)', 'error');
         return;
       }
       
       if (weight > 500 || weight < 20) {
-        resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please enter a realistic weight (20-500 kg)';
-        resultDiv.className = 'result-error';
+        showResult('Please enter a realistic weight (20-500 kg)', 'error');
         return;
       }
       
@@ -689,42 +483,45 @@
       const bmiValue = bmi.toFixed(1);
       const category = getBMICategory(bmi);
       
-      // Display result with animation
-      resultDiv.innerHTML = `
+      showResult(`
         <i class="fas fa-chart-line"></i> 
         Your BMI is <strong>${bmiValue}</strong><br>
         <small>${category.text}</small><br>
         <small style="opacity: 0.8; font-size: 0.85em;">${category.description}</small>
-      `;
-      resultDiv.className = category.class;
+      `, category.type);
       
-      // Save BMI calculation to user's history (optional)
       saveBMICalculation(bmiValue, category.text);
+    }
+
+    function showResult(message, type) {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = message;
+      resultDiv.className = `result-${type}`;
     }
 
     function getBMICategory(bmi) {
       if (bmi < 18.5) {
         return { 
           text: 'Underweight', 
-          class: 'result-underweight',
+          type: 'underweight',
           description: 'Consider consulting a healthcare provider about healthy weight gain strategies.'
         };
       } else if (bmi >= 18.5 && bmi < 25) {
         return { 
           text: 'Normal weight', 
-          class: 'result-normal',
+          type: 'normal',
           description: 'Great job! Maintain your healthy lifestyle with balanced diet and exercise.'
         };
       } else if (bmi >= 25 && bmi < 30) {
         return { 
           text: 'Overweight', 
-          class: 'result-overweight',
+          type: 'overweight',
           description: 'Consider a balanced diet and regular exercise to reach a healthier weight.'
         };
       } else {
         return { 
           text: 'Obese', 
-          class: 'result-obese',
+          type: 'obese',
           description: 'Consult with a healthcare provider for a personalized weight management plan.'
         };
       }
@@ -732,30 +529,25 @@
 
     function saveBMICalculation(bmi, category) {
       try {
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-        if (currentUser) {
-          // Get existing calculations or create new array
-          let userCalculations = JSON.parse(localStorage.getItem(`bmi_history_${currentUser.email}`)) || [];
-          
-          // Add new calculation
-          const calculation = {
-            bmi: bmi,
-            category: category,
-            date: new Date().toISOString(),
-            height: document.getElementById('height').value,
-            weight: document.getElementById('weight').value
-          };
-          
-          userCalculations.unshift(calculation); // Add to beginning
-          
-          // Keep only last 10 calculations
-          if (userCalculations.length > 10) {
-            userCalculations = userCalculations.slice(0, 10);
-          }
-          
-          // Save back to localStorage
-          localStorage.setItem(`bmi_history_${currentUser.email}`, JSON.stringify(userCalculations));
+        const currentUser = getCurrentUser();
+        if (!currentUser) return;
+        
+        let userCalculations = JSON.parse(localStorage.getItem(`bmi_history_${currentUser.email}`) || '[]');
+        
+        const calculation = {
+          bmi: bmi,
+          category: category,
+          date: new Date().toISOString(),
+          height: document.getElementById('height').value,
+          weight: document.getElementById('weight').value
+        };
+        
+        userCalculations.unshift(calculation);
+        if (userCalculations.length > 10) {
+          userCalculations = userCalculations.slice(0, 10);
         }
+        
+        localStorage.setItem(`bmi_history_${currentUser.email}`, JSON.stringify(userCalculations));
       } catch (error) {
         console.log('Could not save BMI calculation:', error);
       }
@@ -763,36 +555,19 @@
 
     function logout() {
       if (confirm('Are you sure you want to logout?')) {
-        // Show loading overlay
-        document.getElementById('loadingOverlay').style.display = 'flex';
-        
-        // Clear user session
         localStorage.removeItem('currentUser');
-        
-        // Simulate logout delay for better UX
-        setTimeout(() => {
-          // Redirect to login page
-          window.location.href = 'login.html';
-        }, 1000);
+        window.location.href = 'login.html';
       }
     }
 
-    // Allow Enter key to calculate BMI
+    // Keyboard support
     document.addEventListener('keypress', function(e) {
       if (e.key === 'Enter' && (e.target.id === 'height' || e.target.id === 'weight')) {
         calculateBMI();
       }
     });
 
-    // Auto-focus on height input when page loads
-    setTimeout(() => {
-      const heightInput = document.getElementById('height');
-      if (heightInput && document.getElementById('mainApp').style.display !== 'none') {
-        heightInput.focus();
-      }
-    }, 500);
-
-    // Add some interactivity to dropdown menus
+    // Dropdown menu interactions
     document.querySelectorAll('.dropdown-item').forEach(item => {
       item.addEventListener('click', function(e) {
         e.preventDefault();
@@ -801,13 +576,12 @@
       });
     });
 
-    // Prevent access via direct URL manipulation
+    // Security check every 30 seconds
     setInterval(() => {
-      const currentUser = localStorage.getItem('currentUser');
-      if (!currentUser && document.getElementById('mainApp').style.display !== 'none') {
+      if (!getCurrentUser() && document.getElementById('mainApp').style.display !== 'none') {
         showAccessDenied();
       }
-    }, 5000); // Check every 5 seconds
+    }, 30000);
   </script>
 </body>
 </html>

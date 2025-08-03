@@ -4,16 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login & Register - Health App</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-   
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body {
             background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #10297b 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            justify-content: center;
+            padding: 20px;
         }
         
         .auth-container {
@@ -24,7 +26,12 @@
             overflow: hidden;
             max-width: 400px;
             width: 100%;
-            margin: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .auth-header {
@@ -32,48 +39,81 @@
             color: white;
             padding: 2rem;
             text-align: center;
+        }
+        
+        .auth-header h2 { margin: 0; font-weight: 300; font-size: 1.8rem; }
+        .auth-header p { margin: 0; opacity: 0.75; }
+        
+        .auth-body { padding: 2rem; }
+        
+        .form-group {
             position: relative;
-        }
-        
-        .auth-header h2 {
-            margin: 0;
-            font-weight: 300;
-            font-size: 1.8rem;
-        }
-        
-        .auth-body {
-            padding: 2rem;
-        }
-        
-        .form-floating {
             margin-bottom: 1rem;
         }
         
-        .form-floating > .form-control {
+        .form-control {
+            width: 100%;
             border: 2px solid #e9ecef;
             border-radius: 10px;
             padding: 1rem 0.75rem;
+            font-size: 1rem;
             transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
         }
         
-        .form-floating > .form-control:focus {
+        .form-control:focus {
+            outline: none;
             border-color: #3b82f6;
             box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+            background: white;
+        }
+        
+        .form-control::placeholder { color: #6c757d; }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
         }
         
         .btn-primary {
+            width: 100%;
             background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
             border: none;
             border-radius: 10px;
             padding: 0.75rem 2rem;
             font-weight: 500;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
             transition: all 0.3s ease;
-            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
         }
         
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+            accent-color: #3b82f6;
         }
         
         .toggle-form {
@@ -93,36 +133,6 @@
         .toggle-link:hover {
             color: #1d4ed8;
             text-decoration: underline;
-        }
-        
-        .form-check-input:checked {
-            background-color: #3b82f6;
-            border-color: #3b82f6;
-        }
-        
-        .password-toggle {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #6c757d;
-            cursor: pointer;
-            z-index: 5;
-        }
-        
-        .form-floating {
-            position: relative;
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.5s ease-in;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         
         .strength-meter {
@@ -163,7 +173,6 @@
             border: 1px solid rgba(16, 185, 129, 0.2);
         }
 
-        /* Demo credentials info */
         .demo-info {
             background: rgba(16, 185, 129, 0.1);
             border: 1px solid rgba(16, 185, 129, 0.2);
@@ -172,6 +181,12 @@
             border-radius: 10px;
             margin-bottom: 1rem;
             font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .demo-info:hover {
+            background: rgba(16, 185, 129, 0.15);
         }
 
         .demo-info h6 {
@@ -179,132 +194,114 @@
             font-weight: 600;
         }
 
-        .demo-info p {
-            margin: 0;
-        }
+        .demo-info p { margin: 0; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
-                <div class="auth-container fade-in">
-                    <!-- Login Form -->
-                    <div id="loginForm">
-                        <div class="auth-header">
-                            <i class="fas fa-sign-in-alt fa-2x mb-3"></i>
-                            <h2>Welcome Back</h2>
-                            <p class="mb-0 opacity-75">Sign in to your account</p>
-                        </div>
-                        <div class="auth-body">
-                            <!-- Demo credentials info -->
-                            <div class="demo-info">
-                                <h6><i class="fas fa-info-circle"></i> Demo Credentials</h6>
-                                <p><strong>Email:</strong> demo@example.com</p>
-                                <p><strong>Password:</strong> demo123</p>
-                            </div>
+    <div class="auth-container">
+        <!-- Login Form -->
+        <div id="loginForm">
+            <div class="auth-header">
+                <i class="fas fa-sign-in-alt fa-2x mb-3"></i>
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account</p>
+            </div>
+            <div class="auth-body">
+                <div class="demo-info" onclick="fillDemoCredentials()">
+                    <h6><i class="fas fa-info-circle"></i> Demo Credentials (Click to fill)</h6>
+                    <p><strong>Email:</strong> demo@example.com</p>
+                    <p><strong>Password:</strong> demo123</p>
+                </div>
 
-                            <div id="loginAlert"></div>
-                            <form id="loginFormElement">
-                                <div class="form-floating">
-                                    <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
-                                    <label for="loginEmail"><i class="fas fa-envelope me-2"></i>Email address</label>
-                                </div>
-                                
-                                <div class="form-floating">
-                                    <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
-                                    <label for="loginPassword"><i class="fas fa-lock me-2"></i>Password</label>
-                                    <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
-                                </div>
-                                
-                                <div class="form-check mb-3">
-                                    <input class="form-check-input" type="checkbox" id="rememberMe">
-                                    <label class="form-check-label" for="rememberMe">
-                                        Remember me
-                                    </label>
-                                </div>
-                                
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
-                                </button>
-                            </form>
-                            
-                            <div class="toggle-form">
-                                <p class="mb-0">Don't have an account? 
-                                    <a href="#" class="toggle-link" onclick="toggleToRegister()">Create one here</a>
-                                </p>
-                            </div>
+                <div id="loginAlert"></div>
+                <form id="loginForm-element">
+                    <div class="form-group">
+                        <input type="email" class="form-control" id="loginEmail" placeholder="Email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="toggle-form">
+                    <p>Don't have an account? 
+                        <a href="#" class="toggle-link" onclick="toggleToRegister()">Create one here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Register Form -->
+        <div id="registerForm" style="display: none;">
+            <div class="auth-header">
+                <i class="fas fa-user-plus fa-2x mb-3"></i>
+                <h2>Create Account</h2>
+                <p>Join us today</p>
+            </div>
+            <div class="auth-body">
+                <div id="registerAlert"></div>
+                <form id="registerForm-element">
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="registerName" placeholder="Full Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" class="form-control" id="registerEmail" placeholder="Email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" class="form-control" id="registerPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                        <button type="button" class="password-toggle" onclick="togglePassword('registerPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <div class="strength-meter">
+                            <div class="strength-meter-fill" id="strengthMeter"></div>
                         </div>
                     </div>
                     
-                    <!-- Register Form -->
-                    <div id="registerForm" style="display: none;">
-                        <div class="auth-header">
-                            <i class="fas fa-user-plus fa-2x mb-3"></i>
-                            <h2>Create Account</h2>
-                            <p class="mb-0 opacity-75">Join us today</p>
-                        </div>
-                        <div class="auth-body">
-                            <div id="registerAlert"></div>
-                            <form id="registerFormElement">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control" id="registerName" placeholder="Full Name" required>
-                                    <label for="registerName"><i class="fas fa-user me-2"></i>Full Name</label>
-                                </div>
-                                
-                                <div class="form-floating">
-                                    <input type="email" class="form-control" id="registerEmail" placeholder="name@example.com" required>
-                                    <label for="registerEmail"><i class="fas fa-envelope me-2"></i>Email address</label>
-                                </div>
-                                
-                                <div class="form-floating">
-                                    <input type="password" class="form-control" id="registerPassword" placeholder="Password" required minlength="6">
-                                    <label for="registerPassword"><i class="fas fa-lock me-2"></i>Password</label>
-                                    <button type="button" class="password-toggle" onclick="togglePassword('registerPassword')">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
-                                    <div class="strength-meter">
-                                        <div class="strength-meter-fill" id="strengthMeter"></div>
-                                    </div>
-                                </div>
-                                
-                                <div class="form-floating">
-                                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
-                                    <label for="confirmPassword"><i class="fas fa-lock me-2"></i>Confirm Password</label>
-                                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
-                                </div>
-                                
-                                <div class="form-check mb-3">
-                                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
-                                    <label class="form-check-label" for="agreeTerms">
-                                        I agree to the <a href="#" class="toggle-link">Terms & Conditions</a>
-                                    </label>
-                                </div>
-                                
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-user-plus me-2"></i>Create Account
-                                </button>
-                            </form>
-                            
-                            <div class="toggle-form">
-                                <p class="mb-0">Already have an account? 
-                                    <a href="#" class="toggle-link" onclick="toggleToLogin()">Sign in here</a>
-                                </p>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
                     </div>
+                    
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label for="agreeTerms">I agree to the <a href="#" class="toggle-link">Terms & Conditions</a></label>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="toggle-form">
+                    <p>Already have an account? 
+                        <a href="#" class="toggle-link" onclick="toggleToLogin()">Sign in here</a>
+                    </p>
                 </div>
             </div>
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Initialize demo user and get existing users from localStorage
+        // Initialize users storage
         let users = JSON.parse(localStorage.getItem('healthAppUsers')) || {};
 
         // Add demo user if not exists
@@ -318,47 +315,43 @@
             localStorage.setItem('healthAppUsers', JSON.stringify(users));
         }
 
-        // Check if user is already logged in
+        // Check if already logged in
         window.onload = function() {
-            const currentUser = localStorage.getItem('currentUser');
-            if (currentUser) {
-                // User is already logged in, redirect to main app
+            if (localStorage.getItem('currentUser')) {
                 window.location.href = 'index.html';
             }
+            document.getElementById('loginEmail').focus();
         };
 
         function toggleToRegister() {
             document.getElementById('loginForm').style.display = 'none';
             document.getElementById('registerForm').style.display = 'block';
-            document.querySelector('.auth-container').classList.add('fade-in');
             clearAlerts();
+            document.getElementById('registerName').focus();
         }
 
         function toggleToLogin() {
             document.getElementById('registerForm').style.display = 'none';
             document.getElementById('loginForm').style.display = 'block';
-            document.querySelector('.auth-container').classList.add('fade-in');
             clearAlerts();
+            document.getElementById('loginEmail').focus();
         }
 
         function togglePassword(inputId) {
             const input = document.getElementById(inputId);
-            const icon = input.nextElementSibling.nextElementSibling.querySelector('i');
+            const icon = input.nextElementSibling.querySelector('i');
 
             if (input.type === 'password') {
                 input.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
+                icon.className = 'fas fa-eye-slash';
             } else {
                 input.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
+                icon.className = 'fas fa-eye';
             }
         }
 
         function showAlert(containerId, message, type) {
-            const container = document.getElementById(containerId);
-            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            document.getElementById(containerId).innerHTML = `<div class="alert alert-${type}">${message}</div>`;
         }
 
         function clearAlerts() {
@@ -366,8 +359,45 @@
             document.getElementById('registerAlert').innerHTML = '';
         }
 
+        function fillDemoCredentials() {
+            document.getElementById('loginEmail').value = 'demo@example.com';
+            document.getElementById('loginPassword').value = 'demo123';
+            document.getElementById('loginPassword').focus();
+        }
+
+        // Login form handler
+        document.getElementById('loginForm-element').addEventListener('submit', function (e) {
+            e.preventDefault();
+            clearAlerts();
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showAlert('loginAlert', 'Please enter both email and password!', 'danger');
+                return;
+            }
+
+            if (users[email] && users[email].password === password) {
+                const userData = {
+                    name: users[email].name,
+                    email: users[email].email,
+                    loginTime: new Date().toISOString()
+                };
+
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                showAlert('loginAlert', 'Login successful! Redirecting...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            } else {
+                showAlert('loginAlert', 'Invalid email or password. Please try again.', 'danger');
+            }
+        });
+
         // Registration form handler
-        document.getElementById('registerFormElement').addEventListener('submit', function (e) {
+        document.getElementById('registerForm-element').addEventListener('submit', function (e) {
             e.preventDefault();
             clearAlerts();
 
@@ -379,6 +409,11 @@
             // Validation
             if (name.length < 2) {
                 showAlert('registerAlert', 'Name must be at least 2 characters long!', 'danger');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showAlert('registerAlert', 'Please enter a valid email address!', 'danger');
                 return;
             }
 
@@ -397,13 +432,6 @@
                 return;
             }
 
-            // Validate email format
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                showAlert('registerAlert', 'Please enter a valid email address!', 'danger');
-                return;
-            }
-
             // Save user
             users[email] = {
                 name: name,
@@ -412,63 +440,21 @@
                 registrationDate: new Date().toISOString()
             };
 
-            // Save to localStorage
             localStorage.setItem('healthAppUsers', JSON.stringify(users));
-            
             showAlert('registerAlert', 'Registration successful! Please sign in with your new account.', 'success');
             
-            // Clear form
-            document.getElementById('registerFormElement').reset();
+            // Clear form and switch to login
+            document.getElementById('registerForm-element').reset();
             document.getElementById('strengthMeter').style.width = '0%';
             
-            // Switch to login form after 2 seconds
             setTimeout(() => {
                 toggleToLogin();
-                // Pre-fill email
                 document.getElementById('loginEmail').value = email;
                 document.getElementById('loginPassword').focus();
             }, 2000);
         });
 
-        // Login form handler
-        document.getElementById('loginFormElement').addEventListener('submit', function (e) {
-            e.preventDefault();
-            clearAlerts();
-
-            const email = document.getElementById('loginEmail').value.trim();
-            const password = document.getElementById('loginPassword').value;
-
-            // Basic validation
-            if (!email || !password) {
-                showAlert('loginAlert', 'Please enter both email and password!', 'danger');
-                return;
-            }
-
-            // Check if user exists and password is correct
-            if (users[email] && users[email].password === password) {
-                // Login successful
-                const userData = {
-                    name: users[email].name,
-                    email: users[email].email,
-                    loginTime: new Date().toISOString()
-                };
-
-                // Save current user session
-                localStorage.setItem('currentUser', JSON.stringify(userData));
-                
-                // Show success message briefly
-                showAlert('loginAlert', 'Login successful! Redirecting...', 'success');
-                
-                // Redirect to main application after short delay
-                setTimeout(() => {
-                    window.location.href = 'index.html';
-                }, 1500);
-            } else {
-                showAlert('loginAlert', 'Invalid email or password. Please try again.', 'danger');
-            }
-        });
-
-        // Password strength indicator for registration
+        // Password strength indicator
         document.getElementById('registerPassword').addEventListener('input', function() {
             const password = this.value;
             const strengthMeter = document.getElementById('strengthMeter');
@@ -488,40 +474,22 @@
             if (/[0-9]/.test(password)) score++;
             if (/[^A-Za-z0-9]/.test(password)) score++;
             
-            if (score < 3) {
-                return { width: '33%', class: 'strength-weak' };
-            } else if (score < 5) {
-                return { width: '66%', class: 'strength-medium' };
-            } else {
-                return { width: '100%', class: 'strength-strong' };
-            }
+            if (score < 3) return { width: '33%', class: 'strength-weak' };
+            if (score < 5) return { width: '66%', class: 'strength-medium' };
+            return { width: '100%', class: 'strength-strong' };
         }
-
-        // Auto-fill demo credentials when clicking on demo info
-        document.querySelector('.demo-info').addEventListener('click', function() {
-            document.getElementById('loginEmail').value = 'demo@example.com';
-            document.getElementById('loginPassword').value = 'demo123';
-        });
-
-        // Remove fade-in animation after initial load
-        setTimeout(() => {
-            document.querySelector('.auth-container').classList.remove('fade-in');
-        }, 500);
 
         // Enter key support
         document.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 const activeForm = document.getElementById('loginForm').style.display !== 'none' ? 'login' : 'register';
                 if (activeForm === 'login') {
-                    document.getElementById('loginFormElement').dispatchEvent(new Event('submit'));
+                    document.getElementById('loginForm-element').dispatchEvent(new Event('submit'));
                 } else {
-                    document.getElementById('registerFormElement').dispatchEvent(new Event('submit'));
+                    document.getElementById('registerForm-element').dispatchEvent(new Event('submit'));
                 }
             }
         });
-
-        // Focus management
-        document.getElementById('loginEmail').focus();
     </script>
 </body>
 </html>
