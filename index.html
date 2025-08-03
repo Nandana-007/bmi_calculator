@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator - Health App</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1e40af 100%);
+      min-height: 100vh;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex: 1;
+      justify-content: center;
+    }
+     /* Navigation Menu */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-btn {
+      background: none;
+      border: none;
+      color: #374151;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dropdown-btn:hover {
+      background: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+    }
+
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border-radius: 12px;
+      padding: 0.5rem 0;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: #374151;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1e40af;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .welcome-text {
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .logout-btn {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    /* Main Content */
+    .main-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+      padding: 2rem;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #1e40af;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #374151;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+      border: 2px solid #e5e7eb;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    #result {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      min-height: 20px;
+    }
+
+    .result-normal {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+    }
+
+    .result-underweight {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      color: white;
+    }
+
+    .result-overweight {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+    }
+
+    .result-obese {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+    }
+
+    .result-error {
+      background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+      color: white;
+    }
+
+    /* User Info Card */
+    .user-info-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .user-info-card h3 {
+      color: #1e40af;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .user-info-card p {
+      color: #6b7280;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Loading overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(59, 130, 246, 0.1);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(59, 130, 246, 0.3);
+      border-top: 3px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .nav-center {
+        order: 3;
+        width: 100%;
+        margin-top: 1rem;
+        justify-content: flex-start;
+      }
+
+      .nav-menu {
+        gap: 0.5rem;
+      }
+
+      .dropdown-btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.85rem;
+      }
+      
+      .welcome-text {
+        display: none;
+      }
+      
+      .main-content {
+        padding: 1rem;
+      }
+      
+      .container {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Error/No access styles */
+    .access-denied {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      color: white;
+      padding: 2rem;
+    }
+
+    .access-denied i {
+      font-size: 4rem;
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+
+    .access-denied h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .access-denied p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .login-redirect-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .login-redirect-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading overlay (hidden by default) -->
+  <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Access denied screen (shown if not logged in) -->
+  <div id="accessDenied" class="access-denied" style="display: none;">
+    <i class="fas fa-lock"></i>
+    <h1>Access Denied</h1>
+    <p>Please log in to access the BMI Calculator</p>
+    <a href="login.html" class="login-redirect-btn">
+      <i class="fas fa-sign-in-alt"></i>
+      Go to Login
+    </a>
+  </div>
+
+  <!-- Main Application (shown when logged in) -->
+  <div id="mainApp" style="display: none;">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-heartbeat"></i>
+          Health Calculator
+        </div>
+        
+        <div class="nav-center">
+          <!-- Navigation Menu -->
+          <div class="nav-menu">
+            <div class="dropdown">
+              <button class="dropdown-btn">
+                <i class="fas fa-heartbeat"></i>
+                Health Topics
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-content">
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-heart"></i>
+                  Cardiovascular Health
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-brain"></i>
+                  Mental Health
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-apple-alt"></i>
+                  Nutrition
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-dumbbell"></i>
+                  Fitness & Exercise
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-pills"></i>
+                  Medicine & Treatment
+                </a>
+              </div>
+            </div>
+            
+            <div class="dropdown">
+              <button class="dropdown-btn">
+                <i class="fas fa-graduation-cap"></i>
+                Health Education
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-content">
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-book"></i>
+                  Health Guides
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-video"></i>
+                  Video Tutorials
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-podcast"></i>
+                  Health Podcasts
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-question-circle"></i>
+                  FAQs
+                </a>
+              </div>
+            </div>
+            
+            <div class="dropdown">
+              <button class="dropdown-btn">
+                <i class="fas fa-microscope"></i>
+                Research
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-content">
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-flask"></i>
+                  Clinical Studies
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-chart-line"></i>
+                  Health Statistics
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-file-alt"></i>
+                  Research Papers
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-database"></i>
+                  Health Database
+                </a>
+              </div>
+            </div>
+            
+            <div class="dropdown">
+              <button class="dropdown-btn">
+                <i class="fas fa-info-circle"></i>
+                About
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-content">
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-building"></i>
+                  Our Organization
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-users"></i>
+                  Our Team
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-bullseye"></i>
+                  Mission & Vision
+                </a>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-envelope"></i>
+                  Contact Us
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="nav-user">
+          <span class="welcome-text">Welcome, <span id="userName">User</span>!</span>
+         <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div>
+        <!-- User Info Card -->
+        <div class="user-info-card">
+          <h3><i class="fas fa-user-circle"></i> Welcome back, <span id="userNameCard">User</span>!</h3>
+          <p>Let's calculate your BMI and track your health journey</p>
+        </div>
+
+        <!-- BMI Calculator -->
+        <div class="container">
+          <h2><i class="fas fa-weight-scale"></i> BMI Calculator</h2>
+          <label>
+            <i class="fas fa-ruler-vertical"></i> Height (in cm):
+            <input type="number" id="height" placeholder="Enter your height" min="1" max="300">
+          </label>
+          <label>
+            <i class="fas fa-weight"></i> Weight (in kg):
+            <input type="number" id="weight" placeholder="Enter your weight" min="1" max="500">
+          </label>
+          <button onclick="calculateBMI()">
+            <i class="fas fa-calculator"></i>
+            Calculate BMI
+          </button>
+          <div id="result"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check authentication status on page load
+    window.onload = function() {
+      checkAuthStatus();
+    };
+
+    function checkAuthStatus() {
+      const currentUser = localStorage.getItem('currentUser');
+      
+      if (currentUser) {
+        // User is logged in, show main app
+        const userData = JSON.parse(currentUser);
+        loadUserData(userData);
+        showMainApp();
+      } else {
+        // User is not logged in, show access denied
+        showAccessDenied();
+      }
+    }
+
+    function showMainApp() {
+      document.getElementById('accessDenied').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'block';
+    }
+
+    function showAccessDenied() {
+      document.getElementById('mainApp').style.display = 'none';
+      document.getElementById('accessDenied').style.display = 'flex';
+    }
+
+    function loadUserData(userData) {
+      // Update username in navbar
+      document.getElementById('userName').textContent = userData.name;
+      document.getElementById('userNameCard').textContent = userData.name;
+      
+      // Update user avatar with initials
+      const initials = getInitials(userData.name);
+      document.getElementById('userAvatar').textContent = initials;
+    }
+
+    function getInitials(name) {
+      return name.split(' ')
+        .map(n => n[0])
+        .join('')
+        .toUpperCase()
+        .substring(0, 2);
+    }
+
+    function calculateBMI() {
+      const height = parseFloat(document.getElementById('height').value);
+      const weight = parseFloat(document.getElementById('weight').value);
+      const resultDiv = document.getElementById('result');
+      
+      // Clear previous results
+      resultDiv.className = '';
+      resultDiv.innerHTML = '';
+      
+      // Validation
+      if (!height || !weight || height <= 0 || weight <= 0) {
+        resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please enter valid height and weight values';
+        resultDiv.className = 'result-error';
+        return;
+      }
+      
+      if (height > 300 || height < 50) {
+        resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please enter a realistic height (50-300 cm)';
+        resultDiv.className = 'result-error';
+        return;
+      }
+      
+      if (weight > 500 || weight < 20) {
+        resultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please enter a realistic weight (20-500 kg)';
+        resultDiv.className = 'result-error';
+        return;
+      }
+      
+      // Calculate BMI
+      const bmi = weight / ((height / 100) * (height / 100));
+      const bmiValue = bmi.toFixed(1);
+      const category = getBMICategory(bmi);
+      
+      // Display result with animation
+      resultDiv.innerHTML = `
+        <i class="fas fa-chart-line"></i> 
+        Your BMI is <strong>${bmiValue}</strong><br>
+        <small>${category.text}</small><br>
+        <small style="opacity: 0.8; font-size: 0.85em;">${category.description}</small>
+      `;
+      resultDiv.className = category.class;
+      
+      // Save BMI calculation to user's history (optional)
+      saveBMICalculation(bmiValue, category.text);
+    }
+
+    function getBMICategory(bmi) {
+      if (bmi < 18.5) {
+        return { 
+          text: 'Underweight', 
+          class: 'result-underweight',
+          description: 'Consider consulting a healthcare provider about healthy weight gain strategies.'
+        };
+      } else if (bmi >= 18.5 && bmi < 25) {
+        return { 
+          text: 'Normal weight', 
+          class: 'result-normal',
+          description: 'Great job! Maintain your healthy lifestyle with balanced diet and exercise.'
+        };
+      } else if (bmi >= 25 && bmi < 30) {
+        return { 
+          text: 'Overweight', 
+          class: 'result-overweight',
+          description: 'Consider a balanced diet and regular exercise to reach a healthier weight.'
+        };
+      } else {
+        return { 
+          text: 'Obese', 
+          class: 'result-obese',
+          description: 'Consult with a healthcare provider for a personalized weight management plan.'
+        };
+      }
+    }
+
+    function saveBMICalculation(bmi, category) {
+      try {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (currentUser) {
+          // Get existing calculations or create new array
+          let userCalculations = JSON.parse(localStorage.getItem(`bmi_history_${currentUser.email}`)) || [];
+          
+          // Add new calculation
+          const calculation = {
+            bmi: bmi,
+            category: category,
+            date: new Date().toISOString(),
+            height: document.getElementById('height').value,
+            weight: document.getElementById('weight').value
+          };
+          
+          userCalculations.unshift(calculation); // Add to beginning
+          
+          // Keep only last 10 calculations
+          if (userCalculations.length > 10) {
+            userCalculations = userCalculations.slice(0, 10);
+          }
+          
+          // Save back to localStorage
+          localStorage.setItem(`bmi_history_${currentUser.email}`, JSON.stringify(userCalculations));
+        }
+      } catch (error) {
+        console.log('Could not save BMI calculation:', error);
+      }
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        // Show loading overlay
+        document.getElementById('loadingOverlay').style.display = 'flex';
+        
+        // Clear user session
+        localStorage.removeItem('currentUser');
+        
+        // Simulate logout delay for better UX
+        setTimeout(() => {
+          // Redirect to login page
+          window.location.href = 'login.html';
+        }, 1000);
+      }
+    }
+
+    // Allow Enter key to calculate BMI
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && (e.target.id === 'height' || e.target.id === 'weight')) {
+        calculateBMI();
+      }
+    });
+
+    // Auto-focus on height input when page loads
+    setTimeout(() => {
+      const heightInput = document.getElementById('height');
+      if (heightInput && document.getElementById('mainApp').style.display !== 'none') {
+        heightInput.focus();
+      }
+    }, 500);
+
+    // Add some interactivity to dropdown menus
+    document.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        const itemText = this.textContent.trim();
+        alert(`You clicked on: ${itemText}\n\nThis would normally navigate to the ${itemText} section.`);
+      });
+    });
+
+    // Prevent access via direct URL manipulation
+    setInterval(() => {
+      const currentUser = localStorage.getItem('currentUser');
+      if (!currentUser && document.getElementById('mainApp').style.display !== 'none') {
+        showAccessDenied();
+      }
+    }, 5000); // Check every 5 seconds
+  </script>
+</body>
+</html>
